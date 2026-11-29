@@ -1,10 +1,8 @@
-package ru.strebkov.fincalc
+package ru.strebkov.fincalc.domain
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import ru.strebkov.fincalc.domain.LoanCalculator
-import ru.strebkov.fincalc.domain.PaymentType
 import java.math.BigDecimal
 
 class LoanCalculatorTest {

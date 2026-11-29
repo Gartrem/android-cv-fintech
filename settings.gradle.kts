@@ -4,4 +4,4 @@ dependencyResolutionManagement {
     repositories { google(); mavenCentral() }
 }
 rootProject.name = "FinCalc"
-include(":app")
+include(":app", ":core:domain")
