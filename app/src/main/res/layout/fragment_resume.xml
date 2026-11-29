@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Стребков Артём" android:textSize="26sp" android:textStyle="bold" android:textColor="#1B1F27" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Full Stack Developer (FinTech) · переход в Android" android:textColor="#1F3AC8" android:textStyle="bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+            android:text="Новосибирск · удалённо / гибрид" android:textColor="#6B7280" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal">
+            <Button android:id="@+id/telegram" style="?attr/materialButtonOutlinedStyle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Telegram" />
+            <Button android:id="@+id/email" style="?attr/materialButtonOutlinedStyle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:layout_weight="1" android:text="E-mail" />
+        </LinearLayout>
+
+        <TextView style="@style/ResumeHeader" android:text="О себе" />
+        <TextView style="@style/ResumeBody" android:text="Аналитик-проектировщик с 2+ годами коммерческого опыта в FinTech: кредитные процессы, залоги, интеграции с бюро кредитных историй и госреестрами. Самостоятельно вывел в production многопользовательское real-time приложение. Перехожу в нативную Android-разработку на Kotlin — это приложение мой учебный проект." />
+
+        <TextView style="@style/ResumeHeader" android:text="Опыт" />
+        <TextView style="@style/ResumeTitle" android:text="IVITECH · Аналитик-проектировщик · 2024 — н. в." />
+        <TextView style="@style/ResumeBody" android:text="• Интеграция с НБКИ и автоматизация реестра залогов — от требований до production\n• Интеграции: ФНП, ФНС, ГИБДД, DaData, Контур.Фокус, Федресурс, Диадок\n• BPMN, разработка, тестирование, сопровождение" />
+        <TextView style="@style/ResumeTitle" android:text="«Фракции Зоны» · основатель, full stack · с окт. 2026" />
+        <TextView style="@style/ResumeBody" android:text="• 1 500+ регистраций, пиковый онлайн 50 игроков на сервер\n• 120 000 ₽ выручки за первый неполный месяц\n• Свой протокол поверх WebSocket, серверный цикл 10 Гц, рендер на PixiJS\n• Платежи: Platega, СБП, онлайн-касса" />
+
+        <TextView style="@style/ResumeHeader" android:text="Это резюме — Android-приложение" />
+        <TextView style="@style/ResumeBody" android:text="Соседние вкладки — рабочие демо: кредитный калькулятор (аннуитет / дифференцированный, анимированная диаграмма) и курсы ЦБ с офлайн-кэшем.\nСтек: Kotlin · MVVM · ViewModel, LiveData, StateFlow · Coroutines/Flow · Retrofit 2 + OkHttp · Room · Hilt (Dagger 2) · кастомный View с анимацией · unit-тесты\nРазработано в AI-first процессе с Claude Code: архитектура, требования и ревью — мои." />
+
+        <TextView style="@style/ResumeHeader" android:text="Навыки" />
+        <TextView style="@style/ResumeBody" android:text="JavaScript, Node.js, SQL, REST, WebSocket · Kotlin, Android SDK · PostgreSQL, SQLite · Linux, Docker, Git" />
+
+        <TextView style="@style/ResumeHeader" android:text="Образование" />
+        <TextView style="@style/ResumeBody" android:text="НКЭиВТ — СПО, программирование\nПереподготовка по бизнес-анализу\nАнглийский — базовый" />
+    </LinearLayout>
+</ScrollView>

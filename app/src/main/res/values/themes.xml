@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.FinCalc" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">#1F3AC8</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">#F2994A</item>
+        <item name="android:statusBarColor">#1F3AC8</item>
+    </style>
+</resources>

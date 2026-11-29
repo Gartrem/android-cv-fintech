@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Артём Стребков · CV</string>
+    <string name="tab_loan">Кредит</string>
+    <string name="tab_rates">Курсы ЦБ</string>
+    <string name="amount">Сумма кредита, ₽</string>
+    <string name="rate">Ставка, % годовых</string>
+    <string name="months">Срок, месяцев</string>
+    <string name="annuity">Аннуитетный</string>
+    <string name="differentiated">Дифференцированный</string>
+    <string name="calculate">Рассчитать</string>
+    <string name="monthly_payment">Первый платёж: %1$s</string>
+    <string name="overpayment">Переплата: %1$s</string>
+    <string name="total_paid">Всего выплат: %1$s</string>
+</resources>
