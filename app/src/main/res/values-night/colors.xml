@@ -1,0 +1,11 @@
+<resources>
+    <color name="brand">#9DB0FF</color>
+    <color name="brand_container">#25306B</color>
+    <color name="accent">#FFB577</color>
+    <color name="positive">#6DD58C</color>
+    <color name="negative">#FF8A80</color>
+    <color name="surface">#111318</color>
+    <color name="card">#1C1F26</color>
+    <color name="text_primary">#E6E8EE</color>
+    <color name="text_secondary">#9AA1AE</color>
+</resources>

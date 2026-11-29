@@ -10,9 +10,28 @@ import ru.strebkov.fincalc.domain.PaymentType
 import java.math.BigDecimal
 import javax.inject.Inject
 
+data class LoanInput(
+    val amount: String,
+    val rate: String,
+    val months: String,
+    val extra: String,
+    val type: PaymentType,
+)
+
 sealed interface LoanState {
     data object Idle : LoanState
-    data class Result(val schedule: LoanSchedule, val amount: BigDecimal) : LoanState
+
+    data class Result(
+        val amount: BigDecimal,
+        val base: LoanSchedule,
+        /** График с досрочным погашением; null, если досрочки нет. */
+        val early: LoanSchedule?,
+    ) : LoanState {
+        val shown: LoanSchedule get() = early ?: base
+        val monthsSaved: Int get() = early?.let { base.payments.size - it.payments.size } ?: 0
+        val interestSaved: BigDecimal get() = early?.let { base.overpayment - it.overpayment } ?: BigDecimal.ZERO
+    }
+
     data class Error(val message: String) : LoanState
 }
 
@@ -24,18 +43,22 @@ class LoanViewModel @Inject constructor(
     private val _state = MutableLiveData<LoanState>(LoanState.Idle)
     val state: LiveData<LoanState> = _state
 
-    fun calculate(amountText: String, rateText: String, monthsText: String, type: PaymentType) {
-        val amount = amountText.replace(" ", "").replace(',', '.').toBigDecimalOrNull()
-        val rate = rateText.replace(',', '.').toBigDecimalOrNull()
-        val months = monthsText.trim().toIntOrNull()
-        if (amount == null || rate == null || months == null) {
-            _state.value = LoanState.Error("Заполните все поля числами")
+    fun calculate(input: LoanInput) {
+        val amount = input.amount.toMoney()
+        val rate = input.rate.toMoney()
+        val months = input.months.trim().toIntOrNull()
+        val extra = if (input.extra.isBlank()) BigDecimal.ZERO else input.extra.toMoney()
+        if (amount == null || rate == null || months == null || extra == null) {
+            _state.value = LoanState.Error("Заполните поля числами")
             return
         }
-        _state.value = runCatching { calculator.calculate(amount, rate, months, type) }
-            .fold(
-                onSuccess = { LoanState.Result(it, amount) },
-                onFailure = { LoanState.Error(it.message ?: "Ошибка расчёта") },
-            )
+        _state.value = runCatching {
+            val base = calculator.calculate(amount, rate, months, input.type)
+            val early = if (extra.signum() > 0) calculator.calculate(amount, rate, months, input.type, extra) else null
+            LoanState.Result(amount, base, early)
+        }.getOrElse { LoanState.Error(it.message ?: "Ошибка расчёта") }
     }
+
+    private fun String.toMoney(): BigDecimal? =
+        replace(" ", "").replace(' '.toString(), "").replace(',', '.').toBigDecimalOrNull()
 }

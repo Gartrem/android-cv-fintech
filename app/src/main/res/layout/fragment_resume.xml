@@ -1,42 +1,191 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/surface"
+    android:clipToPadding="false"
+    android:padding="16dp">
 
     <LinearLayout
+        android:id="@+id/content"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="20dp">
+        android:orientation="vertical">
 
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="Стребков Артём" android:textSize="26sp" android:textStyle="bold" android:textColor="#1B1F27" />
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="Full Stack Developer (FinTech) · переход в Android" android:textColor="#1F3AC8" android:textStyle="bold" />
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp"
-            android:text="Новосибирск · удалённо / гибрид" android:textColor="#6B7280" />
+        <!-- Шапка -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="@color/brand"
+            app:contentPadding="20dp">
 
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal">
-            <Button android:id="@+id/telegram" style="?attr/materialButtonOutlinedStyle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Telegram" />
-            <Button android:id="@+id/email" style="?attr/materialButtonOutlinedStyle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:layout_weight="1" android:text="E-mail" />
-        </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
 
-        <TextView style="@style/ResumeHeader" android:text="О себе" />
-        <TextView style="@style/ResumeBody" android:text="Аналитик-проектировщик с 2+ годами коммерческого опыта в FinTech: кредитные процессы, залоги, интеграции с бюро кредитных историй и госреестрами. Самостоятельно вывел в production многопользовательское real-time приложение. Перехожу в нативную Android-разработку на Kotlin — это приложение мой учебный проект." />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
-        <TextView style="@style/ResumeHeader" android:text="Опыт" />
-        <TextView style="@style/ResumeTitle" android:text="IVITECH · Аналитик-проектировщик · 2024 — н. в." />
-        <TextView style="@style/ResumeBody" android:text="• Интеграция с НБКИ и автоматизация реестра залогов — от требований до production\n• Интеграции: ФНП, ФНС, ГИБДД, DaData, Контур.Фокус, Федресурс, Диадок\n• BPMN, разработка, тестирование, сопровождение" />
-        <TextView style="@style/ResumeTitle" android:text="«Фракции Зоны» · основатель, full stack · с окт. 2026" />
-        <TextView style="@style/ResumeBody" android:text="• 1 500+ регистраций, пиковый онлайн 50 игроков на сервер\n• 120 000 ₽ выручки за первый неполный месяц\n• Свой протокол поверх WebSocket, серверный цикл 10 Гц, рендер на PixiJS\n• Платежи: Platega, СБП, онлайн-касса" />
+                    <TextView
+                        android:layout_width="64dp"
+                        android:layout_height="64dp"
+                        android:background="@drawable/bg_avatar"
+                        android:gravity="center"
+                        android:text="АС"
+                        android:textColor="@color/brand"
+                        android:textSize="22sp"
+                        android:textStyle="bold" />
 
-        <TextView style="@style/ResumeHeader" android:text="Это резюме — Android-приложение" />
-        <TextView style="@style/ResumeBody" android:text="Соседние вкладки — рабочие демо: кредитный калькулятор (аннуитет / дифференцированный, анимированная диаграмма) и курсы ЦБ с офлайн-кэшем.\nСтек: Kotlin · MVVM · ViewModel, LiveData, StateFlow · Coroutines/Flow · Retrofit 2 + OkHttp · Room · Hilt (Dagger 2) · кастомный View с анимацией · unit-тесты\nРазработано в AI-first процессе с Claude Code: архитектура, требования и ревью — мои." />
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Артём Стребков"
+                            android:textColor="@color/card"
+                            android:textSize="22sp"
+                            android:textStyle="bold" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:alpha="0.85"
+                            android:text="Full Stack Developer (FinTech) · переход в Android"
+                            android:textColor="@color/card" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:alpha="0.7"
+                            android:text="Новосибирск · удалённо / гибрид"
+                            android:textColor="@color/card"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+                </LinearLayout>
 
-        <TextView style="@style/ResumeHeader" android:text="Навыки" />
-        <TextView style="@style/ResumeBody" android:text="JavaScript, Node.js, SQL, REST, WebSocket · Kotlin, Android SDK · PostgreSQL, SQLite · Linux, Docker, Git" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:orientation="horizontal">
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/telegram"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:backgroundTint="@color/card"
+                        android:text="Telegram"
+                        android:textColor="@color/brand"
+                        app:cornerRadius="12dp" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/email"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:text="E-mail"
+                        android:textColor="@color/card"
+                        app:cornerRadius="12dp"
+                        app:strokeColor="@color/card" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
-        <TextView style="@style/ResumeHeader" android:text="Образование" />
-        <TextView style="@style/ResumeBody" android:text="НКЭиВТ — СПО, программирование\nПереподготовка по бизнес-анализу\nАнглийский — базовый" />
+        <!-- Цифры -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <TextView style="@style/Metric" android:text="@string/metric_fintech" />
+                <TextView style="@style/Metric" android:text="@string/metric_users" />
+                <TextView style="@style/Metric" android:text="@string/metric_revenue" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- О себе -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView style="@style/SectionHeader" android:text="О себе" />
+                <TextView style="@style/Body" android:text="Аналитик-проектировщик с 2+ годами коммерческого опыта в FinTech: кредитные процессы, залоги, интеграции с бюро кредитных историй и госреестрами. Самостоятельно вывел в production многопользовательское real-time приложение с монетизацией. Перехожу в нативную Android-разработку на Kotlin." />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Опыт -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView style="@style/SectionHeader" android:text="Опыт" />
+
+                <TextView style="@style/ItemTitle" android:text="Аналитик-проектировщик · IVITECH" />
+                <TextView style="@style/ItemMeta" android:text="FinTech · 2024 — настоящее время" />
+                <TextView style="@style/Body" android:text="• Интеграция с НБКИ и автоматизация реестра залогов — от требований до production\n• Интеграции: ФНП, ФНС, ГИБДД, DaData, Контур.Фокус, Федресурс, Диадок\n• BPMN, разработка, тестирование, сопровождение" />
+
+                <TextView style="@style/ItemTitle" android:layout_marginTop="14dp" android:text="Основатель, full stack · «Фракции Зоны»" />
+                <TextView style="@style/ItemMeta" android:text="Real-time multiplayer · с октября 2026" />
+                <TextView style="@style/Body" android:text="• 1 500+ регистраций, пиковый онлайн 50 игроков на сервер\n• 120 000 ₽ выручки за первый неполный месяц\n• Собственный протокол поверх WebSocket, серверный цикл 10 Гц\n• Платежи: Platega, СБП, онлайн-касса" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Это приложение -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="@color/brand_container">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView style="@style/SectionHeader" android:text="Это резюме — Android-приложение" />
+                <TextView style="@style/Body" android:text="Соседние вкладки — рабочие демо: кредитный калькулятор с досрочным погашением и графиками, курсы ЦБ с офлайн-кэшем и поиском." />
+                <com.google.android.material.chip.ChipGroup
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp">
+                    <com.google.android.material.chip.Chip style="@style/Chip" android:text="Kotlin" />
+                    <com.google.android.material.chip.Chip style="@style/Chip" android:text="MVVM" />
+                    <com.google.android.material.chip.Chip style="@style/Chip" android:text="Coroutines / Flow" />
+                    <com.google.android.material.chip.Chip style="@style/Chip" android:text="RxJava 2" />
+                    <com.google.android.material.chip.Chip style="@style/Chip" android:text="Retrofit + OkHttp" />
+                    <com.google.android.material.chip.Chip style="@style/Chip" android:text="Room" />
+                    <com.google.android.material.chip.Chip style="@style/Chip" android:text="Hilt / Dagger 2" />
+                    <com.google.android.material.chip.Chip style="@style/Chip" android:text="Custom View" />
+                    <com.google.android.material.chip.Chip style="@style/Chip" android:text="Unit-тесты" />
+                    <com.google.android.material.chip.Chip style="@style/Chip" android:text="CI" />
+                </com.google.android.material.chip.ChipGroup>
+                <TextView style="@style/ItemMeta" android:layout_marginTop="8dp" android:text="Разработано в AI-first процессе с Claude Code: архитектура, требования и ревью — мои." />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Навыки -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView style="@style/SectionHeader" android:text="Навыки" />
+                <TextView style="@style/Body" android:text="JavaScript, Node.js, SQL, REST, WebSocket\nKotlin, Android SDK\nPostgreSQL, SQLite, Linux, Docker, Git\nBPMN 2.0, требования, интеграции" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Образование -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView style="@style/SectionHeader" android:text="Образование" />
+                <TextView style="@style/Body" android:text="НКЭиВТ — СПО, программирование\nПереподготовка по бизнес-анализу\nАнглийский — базовый" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
     </LinearLayout>
-</ScrollView>
+</androidx.core.widget.NestedScrollView>

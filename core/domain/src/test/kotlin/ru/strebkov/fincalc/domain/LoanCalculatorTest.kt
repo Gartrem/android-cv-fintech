@@ -42,6 +42,18 @@ class LoanCalculatorTest {
         assertEquals(BigDecimal("0.00"), s.overpayment)
     }
 
+    @Test
+    fun `early repayment shortens term and reduces overpayment`() {
+        val amount = BigDecimal("1000000")
+        val base = calc.calculate(amount, BigDecimal("18"), 36, PaymentType.ANNUITY)
+        val early = calc.calculate(amount, BigDecimal("18"), 36, PaymentType.ANNUITY, BigDecimal("20000"))
+        assertTrue(early.payments.size < base.payments.size)
+        assertTrue(early.overpayment < base.overpayment)
+        assertEquals(BigDecimal("0.00"), early.payments.last().balance)
+        val principalSum = early.payments.fold(BigDecimal.ZERO) { a, p -> a + p.principal }
+        assertEquals(BigDecimal("1000000.00"), principalSum)
+    }
+
     @Test(expected = IllegalArgumentException::class)
     fun `rejects non-positive amount`() {
         calc.calculate(BigDecimal.ZERO, BigDecimal("10"), 12, PaymentType.ANNUITY)

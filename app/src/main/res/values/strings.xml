@@ -8,6 +8,9 @@
     <string name="annuity">Аннуитетный</string>
     <string name="differentiated">Дифференцированный</string>
     <string name="calculate">Рассчитать</string>
+    <string name="metric_fintech"><b><big>2+ года</big></b>\nв FinTech</string>
+    <string name="metric_users"><b><big>1 500+</big></b>\nрегистраций</string>
+    <string name="metric_revenue"><b><big>120 000 ₽</big></b>\nвыручки</string>
     <string name="monthly_payment">Первый платёж: %1$s</string>
     <string name="overpayment">Переплата: %1$s</string>
     <string name="total_paid">Всего выплат: %1$s</string>

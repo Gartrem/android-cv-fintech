@@ -1,6 +1,7 @@
 package ru.strebkov.fincalc.ui.rates
 
-import android.graphics.Color
+import androidx.core.content.ContextCompat
+import ru.strebkov.fincalc.R
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
@@ -24,7 +25,7 @@ class RatesAdapter : ListAdapter<Rate, RatesAdapter.Holder>(Diff) {
         holder.b.value.text = Money.format(r.value) + " ₽"
         val up = r.change >= 0
         holder.b.change.text = (if (up) "▲ " else "▼ ") + Money.format(kotlin.math.abs(r.change))
-        holder.b.change.setTextColor(if (up) Color.parseColor("#1E8E3E") else Color.parseColor("#D93025"))
+        holder.b.change.setTextColor(if (up) ContextCompat.getColor(holder.itemView.context, R.color.positive) else ContextCompat.getColor(holder.itemView.context, R.color.negative))
     }
 
     private object Diff : DiffUtil.ItemCallback<Rate>() {

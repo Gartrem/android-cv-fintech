@@ -4,14 +4,22 @@
     android:layout_height="wrap_content"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingVertical="6dp">
+    android:paddingVertical="8dp">
 
-    <TextView android:id="@+id/month" android:layout_width="36dp" android:layout_height="wrap_content" android:textColor="#6B7280" />
+    <TextView
+        android:id="@+id/month"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:background="@drawable/bg_month"
+        android:gravity="center"
+        android:textColor="@color/brand"
+        android:textSize="12sp"
+        android:textStyle="bold" />
 
-    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
-        <TextView android:id="@+id/total" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" />
-        <TextView android:id="@+id/split" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#6B7280" android:textSize="12sp" />
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+        <TextView android:id="@+id/total" style="@style/ItemTitle" android:textSize="14sp" />
+        <TextView android:id="@+id/split" style="@style/ItemMeta" android:layout_marginBottom="0dp" />
     </LinearLayout>
 
-    <TextView android:id="@+id/balance" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" />
+    <TextView android:id="@+id/balance" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/text_secondary" android:textSize="12sp" />
 </LinearLayout>

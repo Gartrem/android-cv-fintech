@@ -27,15 +27,30 @@ data class LoanSchedule(
  */
 class LoanCalculator {
 
-    fun calculate(amount: BigDecimal, annualRatePercent: BigDecimal, months: Int, type: PaymentType): LoanSchedule {
+    /**
+     * @param extraMonthly ежемесячное досрочное погашение сверх графика; уменьшает срок,
+     * размер обязательного платежа не меняется.
+     */
+    fun calculate(
+        amount: BigDecimal,
+        annualRatePercent: BigDecimal,
+        months: Int,
+        type: PaymentType,
+        extraMonthly: BigDecimal = BigDecimal.ZERO,
+    ): LoanSchedule {
         require(amount > BigDecimal.ZERO) { "Сумма должна быть больше нуля" }
         require(annualRatePercent >= BigDecimal.ZERO) { "Ставка не может быть отрицательной" }
         require(months in 1..600) { "Срок от 1 до 600 месяцев" }
+        require(extraMonthly >= BigDecimal.ZERO) { "Досрочный платёж не может быть отрицательным" }
 
         val monthlyRate = annualRatePercent.divide(BigDecimal(1200), MC)
-        val payments = when (type) {
-            PaymentType.ANNUITY -> annuity(amount, monthlyRate, months)
-            PaymentType.DIFFERENTIATED -> differentiated(amount, monthlyRate, months)
+        val fixed = annuityPayment(amount, monthlyRate, months)
+        val basePrincipal = amount.divide(BigDecimal(months), MC).money()
+        val payments = buildSchedule(amount, monthlyRate, months, extraMonthly.money()) { interest ->
+            when (type) {
+                PaymentType.ANNUITY -> fixed - interest
+                PaymentType.DIFFERENTIATED -> basePrincipal
+            }
         }
         val totalPaid = payments.fold(BigDecimal.ZERO) { acc, p -> acc + p.total }.money()
         return LoanSchedule(payments, totalPaid, (totalPaid - amount).money())
@@ -48,26 +63,29 @@ class LoanCalculator {
         return (amount * monthlyRate).divide(BigDecimal.ONE - factor, MC).money()
     }
 
-    private fun annuity(amount: BigDecimal, r: BigDecimal, n: Int): List<Payment> {
-        val fixed = annuityPayment(amount, r, n)
+    /**
+     * Общий цикл графика: проценты на остаток, тело долга по правилу [scheduledPrincipal]
+     * плюс досрочное погашение. В последнем месяце (или когда остаток меньше платежа)
+     * гасится весь остаток.
+     */
+    private inline fun buildSchedule(
+        amount: BigDecimal,
+        r: BigDecimal,
+        n: Int,
+        extra: BigDecimal,
+        scheduledPrincipal: (interest: BigDecimal) -> BigDecimal,
+    ): List<Payment> {
+        val result = ArrayList<Payment>(n)
         var balance = amount.money()
-        return (1..n).map { month ->
+        var month = 1
+        while (balance.signum() > 0 && month <= n) {
             val interest = (balance * r).money()
-            val principal = if (month == n) balance else (fixed - interest).min(balance)
+            val principal = if (month == n) balance else (scheduledPrincipal(interest) + extra).min(balance)
             balance = (balance - principal).money()
-            Payment(month, (principal + interest).money(), principal.money(), interest, balance)
+            result += Payment(month, (principal + interest).money(), principal.money(), interest, balance)
+            month++
         }
-    }
-
-    private fun differentiated(amount: BigDecimal, r: BigDecimal, n: Int): List<Payment> {
-        val basePrincipal = amount.divide(BigDecimal(n), MC).money()
-        var balance = amount.money()
-        return (1..n).map { month ->
-            val interest = (balance * r).money()
-            val principal = if (month == n) balance else basePrincipal
-            balance = (balance - principal).money()
-            Payment(month, (principal + interest).money(), principal.money(), interest, balance)
-        }
+        return result
     }
 
     private fun BigDecimal.money(): BigDecimal = setScale(2, RoundingMode.HALF_EVEN)

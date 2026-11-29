@@ -3,7 +3,8 @@ package ru.strebkov.fincalc.ui.loan
 import android.animation.ValueAnimator
 import android.content.Context
 import android.graphics.Canvas
-import android.graphics.Color
+import androidx.core.content.ContextCompat
+import ru.strebkov.fincalc.R
 import android.graphics.Paint
 import android.graphics.RectF
 import android.os.Parcelable
@@ -28,17 +29,17 @@ class DonutChartView @JvmOverloads constructor(
     private val stroke = 22f * density
 
     private val principalPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        style = Paint.Style.STROKE; strokeWidth = stroke; color = Color.parseColor("#1F3AC8")
+        style = Paint.Style.STROKE; strokeWidth = stroke; color = ContextCompat.getColor(context, R.color.brand)
     }
     private val interestPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        style = Paint.Style.STROKE; strokeWidth = stroke; color = Color.parseColor("#F2994A")
+        style = Paint.Style.STROKE; strokeWidth = stroke; color = ContextCompat.getColor(context, R.color.accent)
     }
     private val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        textAlign = Paint.Align.CENTER; textSize = 22f * density; color = Color.parseColor("#1B1F27")
+        textAlign = Paint.Align.CENTER; textSize = 22f * density; color = ContextCompat.getColor(context, R.color.text_primary)
         isFakeBoldText = true
     }
     private val captionPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        textAlign = Paint.Align.CENTER; textSize = 12f * density; color = Color.parseColor("#6B7280")
+        textAlign = Paint.Align.CENTER; textSize = 12f * density; color = ContextCompat.getColor(context, R.color.text_secondary)
     }
     private val arc = RectF()
 
