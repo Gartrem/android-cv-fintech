@@ -6,7 +6,7 @@
     <string name="rate">Ставка, % годовых</string>
     <string name="months">Срок, месяцев</string>
     <string name="annuity">Аннуитетный</string>
-    <string name="differentiated">Дифференцированный</string>
+    <string name="differentiated">Дифференц.</string>
     <string name="calculate">Рассчитать</string>
     <string name="metric_fintech"><b><big>2+ года</big></b>\nв FinTech</string>
     <string name="metric_users"><b><big>1 500+</big></b>\nрегистраций</string>

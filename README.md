@@ -9,6 +9,7 @@
 ## Экраны
 | Резюме | Кредитный калькулятор | Курсы ЦБ |
 |---|---|---|
+| <img src="docs/resume.png" width="260"> | <img src="docs/loan.png" width="260"> | <img src="docs/rates.png" width="260"> |
 | Карточки, контакты, ключевые цифры | Аннуитет / дифференцированный, досрочное погашение, два анимированных графика | Офлайн-кэш, обновление жестом «потянуть вниз», поиск с debounce |
 
 Есть светлая и тёмная тема (Material 3, DayNight).
@@ -41,7 +42,7 @@ Kotlin · MVVM · ViewModel · LiveData · StateFlow · Coroutines/Flow · RxJav
 | Что | Чем |
 |---|---|
 | Unit-тесты (21) | JUnit 4, kotlinx-coroutines-test, RxJava `TestScheduler`, `InstantTaskExecutorRule`, MockWebServer, фейки вместо моков |
-| Инструментальные | Room in-memory DAO, Espresso UI-тест навигации и расчёта |
+| Инструментальные (2) | Room in-memory DAO, Espresso UI-тест навигации и расчёта, прогнаны на эмуляторе Android 14 |
 | Статический анализ | detekt, Android Lint (сборка падает при ошибках) |
 | CI | GitHub Actions: detekt → тесты → Lint → APK как артефакт |
 

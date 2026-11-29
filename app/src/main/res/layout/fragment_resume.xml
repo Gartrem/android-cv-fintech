@@ -9,6 +9,8 @@
 
     <LinearLayout
         android:id="@+id/content"
+        android:divider="@drawable/space_12"
+        android:showDividers="middle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">

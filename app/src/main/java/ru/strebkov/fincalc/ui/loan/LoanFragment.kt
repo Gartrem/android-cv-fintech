@@ -4,6 +4,8 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -36,6 +38,7 @@ class LoanFragment : Fragment() {
 
         binding.calculate.setOnClickListener {
             animateNext = true
+            hideKeyboard()
             viewModel.calculate(
                 LoanInput(
                     amount = binding.amount.text.toString(),
@@ -80,6 +83,13 @@ class LoanFragment : Fragment() {
         )
         binding.chartLegend.text = if (state.early != null) "— с досрочкой   - - по графику" else "по графику, ${s.payments.size} мес."
         adapter.submitList(s.payments)
+        if (animate) binding.root.post { binding.root.smoothScrollTo(0, binding.resultGroup.top) }
+    }
+
+    private fun hideKeyboard() {
+        val view = requireActivity().currentFocus ?: return
+        ViewCompat.getWindowInsetsController(view)?.hide(WindowInsetsCompat.Type.ime())
+        view.clearFocus()
     }
 
     override fun onDestroyView() {
