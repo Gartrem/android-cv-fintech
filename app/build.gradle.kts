@@ -23,6 +23,14 @@ android {
     }
     kotlinOptions { jvmTarget = "17" }
     buildFeatures { viewBinding = true }
+    lint {
+        abortOnError = true
+        warningsAsErrors = false
+        checkDependencies = true
+        // Lint 8.7 падает на K2-анализе некоторых тестовых файлов; тесты проверяет detekt.
+        ignoreTestSources = true
+        disable += setOf("GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion")
+    }
 }
 
 dependencies {

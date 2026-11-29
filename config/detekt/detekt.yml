@@ -1,0 +1,28 @@
+# Поверх стандартного набора правил detekt.
+naming:
+  FunctionNaming:
+    # Имена тестов в обратных кавычках и @Composable-стиль не считаем нарушением.
+    ignoreAnnotated: ['Test']
+  TopLevelPropertyNaming:
+    active: true
+
+style:
+  MagicNumber:
+    # Числа в UI-отрисовке (dp, длительности анимаций) и тестах допустимы.
+    ignorePropertyDeclaration: true
+    ignoreCompanionObjectPropertyDeclaration: true
+    excludes: ['**/test/**', '**/androidTest/**', '**/ui/**']
+  MaxLineLength:
+    maxLineLength: 140
+  ReturnCount:
+    max: 3
+
+complexity:
+  ComplexCondition:
+    # Проверка четырёх полей формы на null читается лучше одной строкой.
+    threshold: 5
+  LongParameterList:
+    functionThreshold: 7
+    constructorThreshold: 8
+  TooManyFunctions:
+    excludes: ['**/test/**']

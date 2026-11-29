@@ -40,10 +40,10 @@ class LoanCalculator {
     ): LoanSchedule {
         require(amount > BigDecimal.ZERO) { "Сумма должна быть больше нуля" }
         require(annualRatePercent >= BigDecimal.ZERO) { "Ставка не может быть отрицательной" }
-        require(months in 1..600) { "Срок от 1 до 600 месяцев" }
+        require(months in 1..MAX_MONTHS) { "Срок от 1 до $MAX_MONTHS месяцев" }
         require(extraMonthly >= BigDecimal.ZERO) { "Досрочный платёж не может быть отрицательным" }
 
-        val monthlyRate = annualRatePercent.divide(BigDecimal(1200), MC)
+        val monthlyRate = annualRatePercent.divide(PERCENT_TO_MONTHLY, MC)
         val fixed = annuityPayment(amount, monthlyRate, months)
         val basePrincipal = amount.divide(BigDecimal(months), MC).money()
         val payments = buildSchedule(amount, monthlyRate, months, extraMonthly.money()) { interest ->
@@ -90,7 +90,14 @@ class LoanCalculator {
 
     private fun BigDecimal.money(): BigDecimal = setScale(2, RoundingMode.HALF_EVEN)
 
-    private companion object {
-        val MC = MathContext(20, RoundingMode.HALF_EVEN)
+    companion object {
+        const val MAX_MONTHS = 600
+        private const val PRECISION = 20
+        private const val MONTHS_IN_YEAR = 12
+        private const val PERCENT = 100
+
+        /** Годовая ставка в процентах → месячная доля: r / (12 * 100). */
+        private val PERCENT_TO_MONTHLY = BigDecimal(MONTHS_IN_YEAR * PERCENT)
+        private val MC = MathContext(PRECISION, RoundingMode.HALF_EVEN)
     }
 }

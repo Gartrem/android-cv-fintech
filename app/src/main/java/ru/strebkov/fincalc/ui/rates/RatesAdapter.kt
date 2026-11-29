@@ -25,7 +25,8 @@ class RatesAdapter : ListAdapter<Rate, RatesAdapter.Holder>(Diff) {
         holder.b.value.text = Money.format(r.value) + " ₽"
         val up = r.change >= 0
         holder.b.change.text = (if (up) "▲ " else "▼ ") + Money.format(kotlin.math.abs(r.change))
-        holder.b.change.setTextColor(if (up) ContextCompat.getColor(holder.itemView.context, R.color.positive) else ContextCompat.getColor(holder.itemView.context, R.color.negative))
+        val color = if (up) R.color.positive else R.color.negative
+        holder.b.change.setTextColor(ContextCompat.getColor(holder.itemView.context, color))
     }
 
     private object Diff : DiffUtil.ItemCallback<Rate>() {
