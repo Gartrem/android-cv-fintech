@@ -1,30 +1,53 @@
-# Резюме как Android-приложение (Kotlin)
+# Резюме как Android-приложение · FinTech-демо на Kotlin
+
+![CI](../../actions/workflows/ci.yml/badge.svg)
 
 Моё резюме в виде нативного Android-приложения. Первая вкладка — резюме, остальные — рабочие демо на стеке продуктовой Android-разработки и на задачах из финтеха.
 
-> Разработано в AI-first процессе: архитектуру, требования и ревью задавал я, код генерировал и проверял вместе с AI-ассистентом (Claude Code).
+> Разработано в AI-first процессе: архитектуру, требования и ревью задавал я, код генерировал и проверял вместе с AI-ассистентом (Claude Code). Каждое решение ниже я могу объяснить и защитить.
 
-## Возможности
-- **Кредитный калькулятор**: аннуитетный и дифференцированный график платежей. Расчёт в `BigDecimal` с округлением до копеек, последний платёж гасит остаток долга ровно до нуля.
-- **Кастомный View** `DonutChartView`: анимированная кольцевая диаграмма «долг / переплата». В ней свои `onMeasure`, нет аллокаций в `onDraw`, состояние сохраняется при повороте экрана, есть `contentDescription` для доступности.
-- **Курсы ЦБ РФ**: загрузка через Retrofit + OkHttp и кэш в Room. Работает по схеме offline-first: экран читает из БД, сеть только обновляет кэш. Обновление жестом «потянуть вниз», при ошибке показываются сохранённые данные.
+## Экраны
+| Резюме | Кредитный калькулятор | Курсы ЦБ |
+|---|---|---|
+| Карточки, контакты, ключевые цифры | Аннуитет / дифференцированный, досрочное погашение, два анимированных графика | Офлайн-кэш, обновление жестом «потянуть вниз», поиск с debounce |
+
+Есть светлая и тёмная тема (Material 3, DayNight).
 
 ## Архитектура
-MVVM + Repository, слои `domain` / `data` / `ui`.
 
+```
+:core:domain   чистый Kotlin, без Android SDK
+  LoanCalculator, RateFilter, модели
+:app
+  data/   Retrofit API · Room DAO · Repository (offline-first)
+  di/     Hilt-модули: сеть, БД, диспетчеры, Rx-планировщики
+  ui/     Fragment + ViewModel (MVVM), ViewBinding, кастомные View
+```
+
+- **MVVM + Repository.** UI зависит только от ViewModel, ViewModel — от интерфейса `RateRepository`.
+- **Offline-first.** Экран курсов всегда читает из Room (`Flow`), сеть только обновляет кэш. При ошибке сети на экране остаются сохранённые данные и показывается баннер.
+- **Деньги в `BigDecimal`.** Расчёт ведётся с округлением `HALF_EVEN` до копеек, последний платёж гасит остаток ровно до нуля. Сумма тел платежей равна сумме кредита, это проверяется тестом.
+- **Coroutines и RxJava 2 вместе, каждое по назначению.** Данные идут через корутины и Flow, пользовательский ввод — через Rx (`debounce` + `distinctUntilChanged`). `Scheduler` и `CoroutineDispatcher` внедряются через DI, поэтому тесты идут на виртуальном времени.
+- **LiveData и StateFlow.** LiveData в калькуляторе (простое однократное состояние), StateFlow + `repeatOnLifecycle` в курсах (объединение нескольких потоков).
+
+### Кастомные View
+- `DonutChartView` — кольцо «долг / переплата». Свой `onMeasure` (квадрат), анимация через `ValueAnimator`, сохранение состояния при повороте, `contentDescription`.
+- `BalanceChartView` — график остатка долга: по графику (пунктир) и с досрочкой (линия с заливкой). Прорисовка анимирована через `PathMeasure.getSegment`, пути пересчитываются только при смене данных или размера, в `onDraw` нет аллокаций.
+
+## Стек
+Kotlin · MVVM · ViewModel · LiveData · StateFlow · Coroutines/Flow · RxJava 2 · Retrofit 2 · OkHttp 4 · Gson · Room · Hilt (Dagger 2) · ViewBinding · RecyclerView/DiffUtil · Material 3
+
+## Качество
 | Что | Чем |
 |---|---|
-| UI | Fragments, ViewBinding, RecyclerView + ListAdapter/DiffUtil, Material 3 |
-| Состояние | ViewModel; LiveData (калькулятор), StateFlow + `repeatOnLifecycle` (курсы) |
-| Асинхронность | Kotlin Coroutines, Flow, инжектируемый `IoDispatcher` |
-| Сеть | Retrofit 2, OkHttp 4, Gson |
-| БД | Room (DAO, Flow, `@Transaction`) |
-| DI | Hilt (Dagger 2) |
-| Тесты | JUnit 4, kotlinx-coroutines-test, фейки вместо моков |
+| Unit-тесты (21) | JUnit 4, kotlinx-coroutines-test, RxJava `TestScheduler`, `InstantTaskExecutorRule`, MockWebServer, фейки вместо моков |
+| Инструментальные | Room in-memory DAO, Espresso UI-тест навигации и расчёта |
+| Статический анализ | detekt, Android Lint (сборка падает при ошибках) |
+| CI | GitHub Actions: detekt → тесты → Lint → APK как артефакт |
 
 ## Сборка
 ```
-./gradlew testDebugUnitTest
-./gradlew assembleDebug
+./gradlew detekt test :app:lintDebug :app:assembleDebug
+./gradlew connectedDebugAndroidTest   # нужен эмулятор или устройство
 ```
-Нужен JDK 17–21 и Android SDK 34.
+Нужны JDK 17–21 и Android SDK 34.
